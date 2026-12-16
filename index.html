@@ -47,14 +47,14 @@ border-radius:6px;padding:4px 8px;font-size:12px;white-space:nowrap}
 <body>
 <div id="t-login" class="tela" hidden>
   <h1>Baixas de pagamento na Recoloca</h1>
-  <p>Painel do time Finance. Entre com a sua conta Microsoft da Gooxxy.</p>
+  <p>Painel do time Finance. Digite a senha do painel.</p>
   <form id="f-senha" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0">
     <input type="password" id="senha" placeholder="Senha do painel" autocomplete="current-password" style="min-width:240px">
     <button class="prim" type="submit">Entrar com senha</button>
   </form>
   <p id="erro-senha" style="color:var(--crit)" hidden>Senha incorreta.</p>
-  <p style="margin-top:22px">ou</p>
-  <button id="entrar">Entrar com Microsoft</button>
+  <p style="margin-top:22px" hidden>ou</p>
+  <button id="entrar" hidden>Entrar com Microsoft</button>
 </div>
 <div id="t-msg" class="tela" hidden><h1 id="msg-t"></h1><p id="msg-p"></p><p><button id="sair2">Trocar de conta</button></p></div>
 <div id="t-painel" hidden>
