@@ -48,7 +48,13 @@ border-radius:6px;padding:4px 8px;font-size:12px;white-space:nowrap}
 <div id="t-login" class="tela" hidden>
   <h1>Baixas de pagamento na Recoloca</h1>
   <p>Painel do time Finance. Entre com a sua conta Microsoft da Gooxxy.</p>
-  <button class="prim" id="entrar">Entrar com Microsoft</button>
+  <form id="f-senha" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0">
+    <input type="password" id="senha" placeholder="Senha do painel" autocomplete="current-password" style="min-width:240px">
+    <button class="prim" type="submit">Entrar com senha</button>
+  </form>
+  <p id="erro-senha" style="color:var(--crit)" hidden>Senha incorreta.</p>
+  <p style="margin-top:22px">ou</p>
+  <button id="entrar">Entrar com Microsoft</button>
 </div>
 <div id="t-msg" class="tela" hidden><h1 id="msg-t"></h1><p id="msg-p"></p><p><button id="sair2">Trocar de conta</button></p></div>
 <div id="t-painel" hidden>
@@ -104,7 +110,26 @@ async function token(){
   catch(e){ await msalApp.acquireTokenRedirect({scopes:CFG.scopes, account:conta}); return null; }
 }
 
+async function decifrar(pacote, senha){
+  const b = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveKey"]);
+  const chave = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b(pacote.sal), iterations:pacote.iter, hash:"SHA-256"},
+    base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  const txt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b(pacote.iv)}, chave, b(pacote.dados));
+  return JSON.parse(new TextDecoder().decode(txt));
+}
+async function carregarSenha(senha){
+  const r = await fetch("dados.enc.json?t="+Date.now(), {cache:"no-store"});
+  if(!r.ok){ mensagem("Não foi possível carregar","Os dados do painel ainda não foram publicados. Tente de novo em alguns minutos."); return false; }
+  try { D = await decifrar(await r.json(), senha); }
+  catch(e){ localStorage.removeItem("painelSenha"); return false; }
+  localStorage.setItem("painelSenha", senha);
+  $("usuario").textContent = "acesso com senha";
+  desenhar(); tela("t-painel"); return true;
+}
 async function carregar(){
+  const s = localStorage.getItem("painelSenha");
+  if(s){ if(await carregarSenha(s)) return; }
   const tk = await token(); if(!tk){ tela("t-login"); return; }
   $("usuario").textContent = msalApp.getActiveAccount().username;
   const url = `https://graph.microsoft.com/v1.0/drives/${CFG.driveId}/root:/${CFG.arquivo.split("/").map(encodeURIComponent).join("/")}:/content`;
@@ -185,14 +210,16 @@ function grafico(b30, dia){
 $("busca").addEventListener("input",historico);
 $("fres").addEventListener("change",historico);
 $("entrar").addEventListener("click",()=>msalApp.loginRedirect({scopes:CFG.scopes, prompt:"select_account"}));
-const sair = e=>{ e&&e.preventDefault(); msalApp.logoutRedirect({postLogoutRedirectUri:location.origin+location.pathname.replace(/index\.html$/,"")}); };
+$("f-senha").addEventListener("submit", async e=>{ e.preventDefault(); $("erro-senha").hidden = true;
+  if(!(await carregarSenha($("senha").value))) $("erro-senha").hidden = false; });
+const sair = e=>{ e&&e.preventDefault(); if(localStorage.getItem("painelSenha")){ localStorage.removeItem("painelSenha"); D=null; tela("t-login"); return; } msalApp.logoutRedirect({postLogoutRedirectUri:location.origin+location.pathname.replace(/index\.html$/,"")}); };
 $("sair").addEventListener("click",sair); $("sair2").addEventListener("click",sair);
 let largura = innerWidth; addEventListener("resize",()=>{ if(D && Math.abs(innerWidth-largura)>40){ largura=innerWidth; desenhar(); } });
 setInterval(()=>{ if(D && document.visibilityState==="visible") carregar().catch(()=>{}); }, 10*60*1000);
 
 msalApp.initialize().then(()=>msalApp.handleRedirectPromise()).then(r=>{ if(r&&r.account) msalApp.setActiveAccount(r.account); return carregar(); })
   .catch(e=>{ const m=String(e&&e.message||e);
-    if(/AADSTS65001|consent|admin/i.test(m)) mensagem("Precisa de autorização","A Microsoft pediu aprovação de um administrador para este painel ler o SharePoint. Avise o Finance.");
+    if(/AADSTS65001|consent|admin/i.test(m)) { tela("t-login"); $("erro-senha").hidden=false; $("erro-senha").textContent="O login Microsoft ainda aguarda aprovação da TI. Use a senha do painel."; }
     else if(/AADSTS50020|AADSTS50034|tenant/i.test(m)) mensagem("Sem acesso","Este painel é só para contas da Gooxxy.");
     else mensagem("Não foi possível entrar", m.slice(0,200)); });
 </script>
