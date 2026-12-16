@@ -4,141 +4,180 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Baixas Recoloca – Painel</title>
+<title>Baixas Recoloca – Painel Gooxxy Finance</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--ink:#0b0b0b;--ink2:#5b5b5b;--line:#e7e7e7;--ring:rgba(11,11,11,.10);
---good:#0aac23;--goodtxt:#006c10;--warn:#fbb315;--crit:#dc3c3d;--info:#2a6fdb;--chip:#f0f0ee;--bar:#2a6fdb}
-@media (prefers-color-scheme:dark){:root{--bg:#121212;--card:#191919;--ink:#f2f2f2;--ink2:#a8a8a8;--line:#303030;
---ring:rgba(255,255,255,.10);--goodtxt:#53c556;--info:#7aa7f0;--chip:#242424;--bar:#7aa7f0}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
-header{padding:20px 28px 8px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
-h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 10px}.sub{color:var(--ink2)}
-header .quem{margin-left:auto;color:var(--ink2);font-size:13px}
-main{padding:8px 28px 40px;display:grid;gap:20px}
-section{background:var(--card);border:1px solid var(--ring);border-radius:10px;padding:16px 18px;min-width:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.card{border:1px solid var(--ring);border-radius:8px;padding:12px 14px}
-.card .n{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}.card .l{color:var(--ink2)}
-.card .v{color:var(--ink2);font-variant-numeric:tabular-nums;font-size:13px}
-.card.warn .n{color:#b07800}@media (prefers-color-scheme:dark){.card.warn .n{color:var(--warn)}}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--ink2);font-weight:600;font-size:12px;position:sticky;top:0;background:var(--card)}
+:root{--bg:#111111;--card:#1a1a1a;--card2:#202020;--ink:#f2f2f2;--ink2:#a3a3a3;--line:#2c2c2c;--ring:rgba(255,255,255,.08);
+--verde:#036b31;--verde2:#2f9e5a;--verdebg:#0f3d22;--warn:#fbb315;--crit:#e5484d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Poppins,"Segoe UI",system-ui,sans-serif;min-height:100vh;position:relative;overflow-x:hidden}
+.aneis{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55}
+.aneis svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(1400px,110vw)}
+.topo,main,.tela{position:relative;z-index:1}
+.topo{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:18px 32px;border-bottom:1px solid var(--ring);background:rgba(17,17,17,.85);backdrop-filter:blur(6px)}
+.logo{border:2px solid #fff;border-radius:4px;padding:4px 8px;display:inline-flex;line-height:0}
+.logo img{height:30px;width:auto}
+.titulo h1{font-size:20px;font-weight:600;margin:0;line-height:1.25}.titulo h1 em{font-style:normal;color:var(--verde2)}
+.titulo .sub{color:var(--ink2);font-size:12px}
+.selo{display:inline-block;background:var(--verdebg);color:#fff;border-radius:99px;padding:3px 12px;font-size:12px;font-weight:500}
+.topo .dir{margin-left:auto;display:flex;align-items:center;gap:14px;color:var(--ink2);font-size:12px}
+main{padding:24px 32px 48px;display:grid;gap:20px;max-width:1600px;margin:0 auto}
+section{background:rgba(26,26,26,.92);border:1px solid var(--ring);border-radius:14px;padding:18px 20px;min-width:0}
+h2{font-size:16px;font-weight:600;margin:0 0 4px}.nota{color:var(--ink2);font-size:12px;margin:0 0 14px}
+.frase{font-size:18px;font-weight:500;margin:0 0 16px}.frase b{color:var(--verde2);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card{background:var(--card2);border:1px solid var(--ring);border-radius:12px;padding:14px 16px;border-top:3px solid var(--verde)}
+.card.warn{border-top-color:var(--warn)}.card.neutro{border-top-color:#555}
+.card .l{color:var(--ink2);font-size:12px}.card .n{font-size:32px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.card .v{color:var(--ink2);font-variant-numeric:tabular-nums;font-size:12px}
+.robo{color:var(--ink2);font-size:12px;margin:14px 0 0}
+.pill{padding:2px 10px;border-radius:99px;font-weight:600;font-size:11px}
+.pill.on{background:var(--verdebg);color:#7fdba0}.pill.off{background:rgba(229,72,77,.18);color:var(--crit)}
+.tbl{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{position:sticky;background:#1d1d1d;z-index:2}
+thead tr.cab th{top:0;color:var(--ink2);font-weight:600;font-size:12px;cursor:pointer;user-select:none;white-space:nowrap}
+thead tr.cab th:hover{color:var(--ink)}thead tr.cab th .seta{color:var(--verde2);margin-left:4px}
+thead tr.fil th{top:37px;padding:6px 8px;border-bottom:1px solid #3a3a3a}
 td.num,th.num{text-align:right;white-space:nowrap}
-.tbl{max-height:520px;overflow:auto}
-.tag{display:inline-flex;gap:5px;align-items:center;padding:1px 8px;border-radius:99px;background:var(--chip);white-space:nowrap;font-size:12px}
+tbody tr:hover td{background:rgba(255,255,255,.03)}
+.fil input,.fil select{width:100%;min-width:70px;font:inherit;font-size:12px;padding:4px 8px;border:1px solid #3a3a3a;border-radius:6px;background:#141414;color:var(--ink)}
+.fil input:focus,.fil select:focus,.campo:focus{outline:none;border-color:var(--verde2)}
+.barra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px;color:var(--ink2);font-size:12px}
+.lnk{background:none;border:0;color:var(--verde2);cursor:pointer;font:inherit;font-size:12px;padding:0}
+.tag{display:inline-flex;gap:6px;align-items:center;padding:2px 10px;border-radius:99px;background:#262626;white-space:nowrap;font-size:12px}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-input,select,button{font:inherit;padding:6px 10px;border:1px solid var(--ring);border-radius:6px;background:var(--card);color:var(--ink)}
-button{cursor:pointer}button.prim{background:var(--info);color:#fff;border-color:transparent;padding:10px 18px}
-input[type=search]{min-width:260px}
-a{color:var(--info)}.vazio{color:var(--ink2);padding:8px 0}
-.pill{padding:1px 8px;border-radius:99px;font-weight:600;font-size:12px}
-.pill.on{background:rgba(10,172,35,.15);color:var(--goodtxt)}.pill.off{background:rgba(220,60,61,.15);color:var(--crit)}
+a{color:var(--verde2)}.vazio{color:var(--ink2);padding:14px 10px}
 .chart{position:relative}.chart svg{display:block;width:100%}
-.chart text{fill:var(--ink2);font-size:11px}.chart .grid{stroke:var(--line)}
-.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--ring);box-shadow:0 4px 14px rgba(0,0,0,.12);
-border-radius:6px;padding:4px 8px;font-size:12px;white-space:nowrap}
-.tela{max-width:520px;margin:12vh auto;text-align:center;padding:28px}
-.tela p{color:var(--ink2)}
+.chart text{fill:var(--ink2);font-size:11px;font-family:Poppins,sans-serif}.chart .grid{stroke:#2a2a2a}
+.tip{position:absolute;pointer-events:none;background:#232323;border:1px solid #3a3a3a;box-shadow:0 6px 18px rgba(0,0,0,.4);border-radius:8px;padding:5px 10px;font-size:12px;white-space:nowrap}
+.tela{max-width:460px;margin:14vh auto;text-align:center;padding:36px 32px;background:rgba(26,26,26,.92);border:1px solid var(--ring);border-radius:16px}
+.tela h1{font-size:22px;font-weight:600;margin:22px 0 6px}.tela h1 em{font-style:normal;color:var(--verde2)}.tela p{color:var(--ink2)}
+.campo{font:inherit;padding:10px 16px;border:1px solid #3a3a3a;border-radius:99px;background:#141414;color:var(--ink);min-width:240px}
+.btn{font:inherit;font-weight:600;padding:10px 22px;border:0;border-radius:99px;background:var(--verde);color:#fff;cursor:pointer}
+.btn:hover{background:#04803b}
+.erro{color:var(--crit)}
 [hidden]{display:none!important}
+@media (max-width:700px){.topo,main{padding-left:14px;padding-right:14px}.topo .dir{margin-left:0}}
 </style>
 </head>
 <body>
+<div class="aneis" aria-hidden="true"><svg viewBox="0 0 1400 760" fill="none">
+  <circle cx="440" cy="380" r="330" stroke="#1c1c1c" stroke-width="64"/><circle cx="440" cy="380" r="330" stroke="#151f18" stroke-width="20" stroke-dasharray="1500 600"/>
+  <circle cx="960" cy="380" r="330" stroke="#1c1c1c" stroke-width="64"/><circle cx="960" cy="380" r="330" stroke="#151f18" stroke-width="20" stroke-dasharray="1300 800" stroke-dashoffset="400"/>
+</svg></div>
+
 <div id="t-login" class="tela" hidden>
-  <h1>Baixas de pagamento na Recoloca</h1>
+  <span class="logo"><img src="logo.png" alt="Gooxxy"></span>
+  <h1>Baixas de pagamento na <em>Recoloca</em></h1>
   <p>Painel do time Finance. Digite a senha do painel.</p>
-  <form id="f-senha" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0">
-    <input type="password" id="senha" placeholder="Senha do painel" autocomplete="current-password" style="min-width:240px">
-    <button class="prim" type="submit">Entrar com senha</button>
+  <form id="f-senha" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 8px">
+    <input class="campo" type="password" id="senha" placeholder="Senha do painel" autocomplete="current-password">
+    <button class="btn" type="submit">Entrar</button>
   </form>
-  <p id="erro-senha" style="color:var(--crit)" hidden>Senha incorreta.</p>
-  <p style="margin-top:22px" hidden>ou</p>
-  <button id="entrar" hidden>Entrar com Microsoft</button>
+  <p id="erro-senha" class="erro" hidden>Senha incorreta.</p>
 </div>
-<div id="t-msg" class="tela" hidden><h1 id="msg-t"></h1><p id="msg-p"></p><p><button id="sair2">Trocar de conta</button></p></div>
+<div id="t-msg" class="tela" hidden><span class="logo"><img src="logo.png" alt="Gooxxy"></span><h1 id="msg-t"></h1><p id="msg-p"></p></div>
+
 <div id="t-painel" hidden>
-<header><h1>Baixas de pagamento na Recoloca</h1><span class="sub" id="gerado"></span>
-<span class="quem"><span id="usuario"></span> · <a href="#" id="sair">sair</a></span></header>
+<header class="topo">
+  <span class="logo"><img src="logo.png" alt="Gooxxy"></span>
+  <div class="titulo"><h1>Baixas de pagamento na <em>Recoloca</em></h1><span class="sub" id="gerado"></span></div>
+  <div class="dir"><span class="selo">Finance</span><button class="lnk" id="sair">sair</button></div>
+</header>
 <main>
-<section><h2>Resumo</h2><p id="frase" style="margin:0 0 12px"></p><div class="cards" id="cards"></div>
-<p class="sub" id="robo" style="margin:10px 0 0"></p></section>
-<section><h2>Valor baixado por dia (últimos 30 dias)</h2><div class="chart" id="grafico"></div></section>
-<section><h2>Precisam de análise</h2><p class="sub" style="margin-top:-4px">O robô não mexe nestes casos. Clique na recolocação para abrir a tela.</p><div class="tbl" id="analise"></div></section>
-<section><h2>Histórico das notas</h2>
-<div class="filtros"><input type="search" id="busca" placeholder="Buscar por NF, recolocação ou cliente">
-<select id="fres"><option value="">Todas as situações</option></select></div>
-<div class="tbl" id="historico"></div></section>
-<section><h2>Execuções do robô</h2><div class="tbl" id="execucoes"></div></section>
+<section><h2>Resumo</h2><p class="frase" id="frase"></p><div class="cards" id="cards"></div><p class="robo" id="robo"></p></section>
+<section><h2>Valor baixado por dia</h2><p class="nota">Soma dos pagamentos lançados pelo robô na Recoloca nos últimos 30 dias. Passe o mouse nas barras para ver o valor.</p><div class="chart" id="grafico"></div></section>
+<section><h2>Precisam de análise</h2><p class="nota">O robô não mexe nestes casos. Clique na recolocação para abrir a tela.</p><div id="analise"></div></section>
+<section><h2>Histórico das notas</h2><p class="nota">Cada nota paga no SAP e o que o robô fez com ela (últimos 90 dias e todas as pendentes). Clique no nome da coluna para ordenar.</p><div id="historico"></div></section>
+<section><h2>Execuções do robô</h2><p class="nota">As 40 execuções mais recentes.</p><div id="execucoes"></div></section>
 </main>
 </div>
-<script src="msal-browser.min.js"></script>
+
 <script>
-const CFG = {
-  clientId: "a09bc93f-9262-4e73-ae99-d5b2ab460b44",
-  tenantId: "6e93ef08-5cba-482f-a7d8-70516a616aca",
-  driveId: "b!0-XRsb8NKkmLmZpX3mEstB2VVDrnHKZAtRFHAR4aD_jTUg1VGzh5QoNaHuqvgCwV",
-  arquivo: "General/Automatização/Liquidacao/painel/dados-painel.json",
-  scopes: ["User.Read", "Files.Read.All"],
-};
 const RECOLOCA = c => "https://recoloca.gooxxy.com/recolocacoes/visualizar/" + encodeURIComponent(c) + "?show=billing&version=validated_by_sales_operation";
 const $ = id => document.getElementById(id);
 const brl = v => v==null||v==="" ? "–" : Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const dt = v => { if(!v) return "–"; const [a,m,d]=String(v).slice(0,10).split("-"); return `${d}/${m}/${a.slice(2)}`; };
 const dth = v => v ? dt(v)+" "+String(v).slice(11,16) : "–";
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s??"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const ANALISE = ["Precisa de análise","Erro","Não gravada (mudou)","Aguardando aprovação"];
-const COR = s => s==="Baixada"?"var(--good)":s==="Erro"?"var(--crit)":ANALISE.includes(s)?"var(--warn)":"var(--ink2)";
+const COR = s => s==="Baixada"?"var(--verde2)":s==="Erro"?"var(--crit)":ANALISE.includes(s)?"var(--warn)":"#777";
 const tag = s => `<span class="tag"><span class="dot" style="background:${COR(s)}"></span>${esc(s)}</span>`;
 const rec = c => c ? `<a href="${RECOLOCA(c)}" target="_blank" rel="noopener">${esc(c)}</a>` : "–";
 const hojeSP = () => new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date());
 const diasAtras = n => { const d=new Date(hojeSP()+"T12:00:00Z"); d.setUTCDate(d.getUTCDate()-n); return d.toISOString().slice(0,10); };
 function tela(qual){ for (const t of ["t-login","t-msg","t-painel"]) $(t).hidden = t!==qual; }
 function mensagem(t,p){ $("msg-t").textContent=t; $("msg-p").textContent=p; tela("t-msg"); }
-
-const msalApp = new msal.PublicClientApplication({
-  auth:{clientId:CFG.clientId, authority:"https://login.microsoftonline.com/"+CFG.tenantId, redirectUri:location.origin+location.pathname.replace(/index\.html$/,"")},
-  cache:{cacheLocation:"localStorage"},
-});
 let D = null;
 
-async function token(){
-  const conta = msalApp.getActiveAccount() || msalApp.getAllAccounts()[0];
-  if(!conta) return null;
-  msalApp.setActiveAccount(conta);
-  try { return (await msalApp.acquireTokenSilent({scopes:CFG.scopes, account:conta})).accessToken; }
-  catch(e){ await msalApp.acquireTokenRedirect({scopes:CFG.scopes, account:conta}); return null; }
+/* ---------- Tabela com filtro por coluna e ordenação ---------- */
+function Tabela(el, cols, ordem){
+  const st = {rows:[], f:{}, sort:ordem||null};
+  el.innerHTML = `<div class="barra"><span class="cont"></span><button class="lnk limpar" hidden>limpar filtros</button></div>
+    <div class="tbl"><table><thead><tr class="cab">${cols.map(c=>`<th data-k="${c.k}" class="${c.num?"num":""}">${esc(c.t)}<span class="seta"></span></th>`).join("")}</tr>
+    <tr class="fil">${cols.map(c=>`<th>${c.sel?`<select data-k="${c.k}"><option value="">Todas</option></select>`:`<input data-k="${c.k}" placeholder="filtrar" type="search">`}</th>`).join("")}</tr></thead><tbody></tbody></table></div>`;
+  const tb = el.querySelector("tbody"), cont = el.querySelector(".cont"), limpar = el.querySelector(".limpar");
+  const txt = (c,r) => c.filtro ? c.filtro(r) : (c.v ? c.v(r) : r[c.k]);
+  el.querySelectorAll(".fil input,.fil select").forEach(i=>i.addEventListener("input",()=>{ st.f[i.dataset.k]=i.value; desenhar(); }));
+  el.querySelectorAll(".cab th").forEach(th=>th.addEventListener("click",()=>{ const k=th.dataset.k;
+    st.sort = st.sort&&st.sort.k===k ? {k, dir:-st.sort.dir} : {k, dir:1}; desenhar(); }));
+  limpar.addEventListener("click",()=>{ st.f={}; el.querySelectorAll(".fil input,.fil select").forEach(i=>i.value=""); desenhar(); });
+  function desenhar(){
+    let xs = st.rows.filter(r=>cols.every(c=>{ const q=st.f[c.k]; if(!q) return true;
+      return c.sel ? String(r[c.k]??"")===q : norm(txt(c,r)).includes(norm(q)); }));
+    if(st.sort){ const c=cols.find(c=>c.k===st.sort.k), d=st.sort.dir;
+      xs = xs.slice().sort((a,b)=>{ const x=a[c.k], y=b[c.k];
+        if(c.num) return d*((Number(x)||0)-(Number(y)||0)); return d*String(x??"").localeCompare(String(y??""),"pt-BR"); }); }
+    el.querySelectorAll(".cab th").forEach(th=>th.querySelector(".seta").textContent = st.sort&&st.sort.k===th.dataset.k ? (st.sort.dir>0?"▲":"▼") : "");
+    const ativos = Object.values(st.f).some(Boolean); limpar.hidden = !ativos;
+    cont.textContent = ativos ? `${xs.length} de ${st.rows.length} linhas` : `${st.rows.length} linhas`;
+    tb.innerHTML = xs.length ? xs.slice(0,500).map(r=>`<tr>${cols.map(c=>`<td class="${c.num?"num":""}">${c.h?c.h(r):esc(r[c.k]??"–")}</td>`).join("")}</tr>`).join("")
+      : `<tr><td colspan="${cols.length}" class="vazio">${st.rows.length?"Nenhuma linha com esses filtros.":"Nenhum caso agora."}</td></tr>`;
+  }
+  return { set(rows){ st.rows = rows;
+    el.querySelectorAll(".fil select").forEach(s=>{ const k=s.dataset.k, v=s.value;
+      const ops=[...new Set(rows.map(r=>r[k]).filter(x=>x!=null&&x!==""))].sort((a,b)=>String(a).localeCompare(String(b),"pt-BR"));
+      s.innerHTML = `<option value="">Todas</option>`+ops.map(o=>`<option>${esc(o)}</option>`).join(""); s.value = ops.includes(v)?v:""; if(s.value!==v) st.f[k]=""; });
+    desenhar(); } };
+}
+const cData = (k,t) => ({k,t,h:r=>dt(r[k]),filtro:r=>dt(r[k])});
+const cDataH = (k,t) => ({k,t,h:r=>dth(r[k]),filtro:r=>dth(r[k])});
+const cMoeda = (k,t) => ({k,t,num:true,h:r=>brl(r[k]),filtro:r=>brl(r[k])+" "+(r[k]??"")});
+const cRec = {k:"recolocacao",t:"Recolocação",h:r=>rec(r.recolocacao)};
+const cSit = {k:"situacao",t:"Situação",sel:true,h:r=>tag(r.situacao)};
+
+let TA, TH, TE;
+function montarTabelas(){
+  TA = Tabela($("analise"), [cData("recebido_em","Recebido no SAP"),{k:"nf",t:"NF"},{k:"cliente",t:"Cliente"},cRec,
+    cMoeda("valor","Recebido (SAP)"),cMoeda("total_notas","Total das notas"),cSit,{k:"motivo",t:"Motivo"}], {k:"recebido_em",dir:1});
+  TH = Tabela($("historico"), [cDataH("verificado_em","Última verificação"),cData("recebido_em","Recebido no SAP"),{k:"nf",t:"NF"},
+    {k:"cliente",t:"Cliente"},cRec,cMoeda("valor","Valor"),cSit,{k:"motivo",t:"O que aconteceu"}], {k:"verificado_em",dir:-1});
+  TE = Tabela($("execucoes"), [cDataH("inicio","Início"),{k:"quem",t:"Quem acionou",sel:true},{k:"modo",t:"Modo",sel:true},{k:"situacao",t:"Situação",sel:true},
+    {k:"conferidas",t:"Conferidas",num:true},{k:"baixadas",t:"Baixadas",num:true},{k:"analise",t:"Análise",num:true},{k:"erros",t:"Erros",num:true},
+    {k:"observacao",t:"Observação"}], {k:"inicio",dir:-1});
 }
 
+/* ---------- Dados ---------- */
 async function decifrar(pacote, senha){
   const b = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveKey"]);
   const chave = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b(pacote.sal), iterations:pacote.iter, hash:"SHA-256"},
     base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
-  const txt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b(pacote.iv)}, chave, b(pacote.dados));
-  return JSON.parse(new TextDecoder().decode(txt));
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:b(pacote.iv)}, chave, b(pacote.dados))));
 }
 async function carregarSenha(senha){
   const r = await fetch("dados.enc.json?t="+Date.now(), {cache:"no-store"});
-  if(!r.ok){ mensagem("Não foi possível carregar","Os dados do painel ainda não foram publicados. Tente de novo em alguns minutos."); return false; }
+  if(!r.ok){ mensagem("Não foi possível carregar","Os dados do painel ainda não foram publicados. Tente de novo em alguns minutos."); return true; }
   try { D = await decifrar(await r.json(), senha); }
   catch(e){ localStorage.removeItem("painelSenha"); return false; }
   localStorage.setItem("painelSenha", senha);
-  $("usuario").textContent = "acesso com senha";
-  desenhar(); tela("t-painel"); return true;
-}
-async function carregar(){
-  const s = localStorage.getItem("painelSenha");
-  if(s){ if(await carregarSenha(s)) return; }
-  const tk = await token(); if(!tk){ tela("t-login"); return; }
-  $("usuario").textContent = msalApp.getActiveAccount().username;
-  const url = `https://graph.microsoft.com/v1.0/drives/${CFG.driveId}/root:/${CFG.arquivo.split("/").map(encodeURIComponent).join("/")}:/content`;
-  const r = await fetch(url,{headers:{Authorization:"Bearer "+tk},cache:"no-store"});
-  if(r.status===401||r.status===403||r.status===404){
-    mensagem("Sem acesso","Este painel é do time Finance. A sua conta não tem acesso à pasta do Finance no SharePoint."); return; }
-  if(!r.ok){ mensagem("Não foi possível carregar","O SharePoint respondeu com erro "+r.status+". Tente de novo em alguns minutos."); return; }
-  D = await r.json();
-  desenhar(); tela("t-painel");
+  if(!TA) montarTabelas();
+  tela("t-painel"); desenhar(); return true;
 }
 
 function desenhar(){
@@ -148,38 +187,18 @@ function desenhar(){
   const baix = it.filter(i=>i.situacao==="Baixada");
   const bh = baix.filter(i=>dia(i)===hoje), b30 = baix.filter(i=>dia(i)>=lim);
   const an = it.filter(i=>ANALISE.includes(i.situacao)), nada = it.filter(i=>i.situacao==="Nada a fazer");
-  $("gerado").textContent = "dados atualizados pelo robô em " + dth(D.gerado_em);
+  $("gerado").textContent = "Dados atualizados pelo robô em " + dth(D.gerado_em);
   const on = D.robo.ligado==="Sim";
-  $("robo").innerHTML = `Robô: ${esc(D.robo.modo)} · <span class="pill ${on?"on":"off"}">${on?"ligado":"PARADO"}</span> · roda das 12h30 às 15h30, a cada 30 min`;
-  $("frase").textContent = (bh.length ? `Hoje o robô baixou ${bh.length} pagamento${bh.length>1?"s":""} (${brl(soma(bh))})` : "Hoje o robô ainda não baixou nenhum pagamento")
+  $("robo").innerHTML = `Robô em modo <b>${esc(D.robo.modo)}</b> · <span class="pill ${on?"on":"off"}">${on?"LIGADO":"PARADO"}</span> · roda das 12h30 às 15h30, a cada 30 min`;
+  $("frase").innerHTML = (bh.length ? `Hoje o robô baixou <b>${bh.length} pagamento${bh.length>1?"s":""}</b> (${brl(soma(bh))})` : "Hoje o robô ainda não baixou nenhum pagamento")
     + (an.length ? `; ${an.length} caso${an.length>1?"s precisam":" precisa"} de análise (${brl(soma(an))}).` : " e não há casos esperando análise.");
   const card = (l,n,v,c="") => `<div class="card ${c}"><div class="l">${l}</div><div class="n">${n}</div><div class="v">${v}</div></div>`;
   $("cards").innerHTML = card("Baixadas hoje",bh.length,brl(soma(bh))+" lançados")
     + card("Baixadas em 30 dias",b30.length,brl(soma(b30))+" lançados")
     + card("Precisam de análise",an.length,brl(soma(an))+" sem baixa","warn")
-    + card("Sem nada a fazer",nada.length,"sem cobrança em Ag. pgto.");
+    + card("Sem nada a fazer",nada.length,"sem cobrança em Ag. pgto.","neutro");
   grafico(b30, dia);
-  const tAn = an.slice().sort((a,b)=>String(a.recebido_em).localeCompare(String(b.recebido_em)));
-  $("analise").innerHTML = tAn.length ? `<table><thead><tr><th>Recebido no SAP</th><th>NF</th><th>Cliente</th><th>Recolocação</th><th class="num">Recebido (SAP)</th><th class="num">Total das notas</th><th>Situação</th><th>Motivo</th></tr></thead><tbody>`
-    + tAn.map(i=>`<tr><td>${dt(i.recebido_em)}</td><td>${esc(i.nf)}</td><td>${esc(i.cliente)}</td><td>${rec(i.recolocacao)}</td><td class="num">${brl(i.valor)}</td><td class="num">${brl(i.total_notas)}</td><td>${tag(i.situacao)}</td><td>${esc(i.motivo)}</td></tr>`).join("") + "</tbody></table>"
-    : `<div class="vazio">Nenhum caso para analisar agora.</div>`;
-  const sits = [...new Set(it.map(i=>i.situacao))].sort(), sel = $("fres"), atual = sel.value;
-  sel.innerHTML = `<option value="">Todas as situações</option>` + sits.map(s=>`<option>${esc(s)}</option>`).join(""); sel.value = atual;
-  historico();
-  $("execucoes").innerHTML = `<table><thead><tr><th>Início</th><th>Quem acionou</th><th>Modo</th><th>Situação</th><th class="num">Conferidas</th><th class="num">Baixadas</th><th class="num">Análise</th><th class="num">Erros</th><th>Observação</th></tr></thead><tbody>`
-    + D.execucoes.slice(0,15).map(e=>`<tr><td>${dth(e.inicio)}</td><td>${esc(e.quem)}</td><td>${esc(e.modo)}</td><td>${esc(e.situacao)}</td><td class="num">${e.conferidas}</td><td class="num">${e.baixadas}</td><td class="num">${e.analise}</td><td class="num">${e.erros}</td><td>${esc(e.observacao||"")}</td></tr>`).join("") + "</tbody></table>";
-}
-
-function historico(){
-  if(!D) return;
-  const q = $("busca").value.trim().toLowerCase(), s = $("fres").value;
-  let xs = D.itens.slice();
-  if(s) xs = xs.filter(i=>i.situacao===s);
-  if(q) xs = xs.filter(i=>[i.nf,i.cliente,i.recolocacao].some(v=>String(v||"").toLowerCase().includes(q)));
-  xs.sort((a,b)=>String(b.verificado_em).localeCompare(String(a.verificado_em))||String(b.recebido_em).localeCompare(String(a.recebido_em)));
-  $("historico").innerHTML = xs.length ? `<table><thead><tr><th>Última verificação</th><th>Recebido no SAP</th><th>NF</th><th>Cliente</th><th>Recolocação</th><th class="num">Valor</th><th>Situação</th><th>O que aconteceu</th></tr></thead><tbody>`
-    + xs.slice(0,300).map(i=>`<tr><td>${dth(i.verificado_em)}</td><td>${dt(i.recebido_em)}</td><td>${esc(i.nf)}</td><td>${esc(i.cliente)}</td><td>${rec(i.recolocacao)}</td><td class="num">${brl(i.valor)}</td><td>${tag(i.situacao)}</td><td>${esc(i.motivo)}</td></tr>`).join("") + "</tbody></table>"
-    : `<div class="vazio">Nenhuma nota encontrada.</div>`;
+  TA.set(an); TH.set(it.slice()); TE.set(D.execucoes.map(e=>({...e, observacao:e.observacao||""})));
 }
 
 function grafico(b30, dia){
@@ -187,15 +206,16 @@ function grafico(b30, dia){
   for(const i of b30){ const d=dia(i), r=m.get(d)||{d,v:0,n:0}; r.v+=Number(i.valor||0); r.n++; m.set(d,r); }
   const xs = [...m.values()].sort((a,b)=>a.d.localeCompare(b.d));
   if(!xs.length){ el.innerHTML = `<div class="vazio">Nenhuma baixa nos últimos 30 dias.</div>`; return; }
-  const W = el.clientWidth||600, H = 220, B = H-24, L = 70, max = Math.max(...xs.map(x=>x.v));
+  const W = el.clientWidth||600, H = 230, B = H-24, L = 74, max = Math.max(...xs.map(x=>x.v));
   const passo = Math.pow(10,Math.floor(Math.log10(max))), topo = Math.ceil(max/passo)*passo;
-  const y = v => B - (v/topo)*(B-10), bw = (W-L-6)/xs.length, w = Math.min(48, bw*0.7);
+  const y = v => B - (v/topo)*(B-12), bw = (W-L-6)/xs.length, w = Math.min(56, bw*0.7);
   const fy = v => v>=1000 ? "R$ "+Math.round(v/1000).toLocaleString("pt-BR")+" mil" : "R$ "+v.toLocaleString("pt-BR");
-  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Valor baixado na Recoloca por dia, nos últimos 30 dias">`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Valor baixado na Recoloca por dia, nos últimos 30 dias">
+    <defs><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9e5a"/><stop offset="1" stop-color="#036b31"/></linearGradient></defs>`;
   for(let k=0;k<=4;k++){ const v=topo*k/4; s+=`<line class="grid" x1="${L}" x2="${W-4}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${fy(v)}</text>`; }
   const cada = Math.max(1, Math.ceil(xs.length/Math.max(1,Math.floor((W-L)/56))));
-  xs.forEach((x,k)=>{ const cx = L+bw*k+bw/2, h=B-y(x.v), r=Math.min(4,w/2,h);
-    s+=`<path fill="var(--bar)" d="M${cx-w/2},${B}V${y(x.v)+r}Q${cx-w/2},${y(x.v)} ${cx-w/2+r},${y(x.v)}H${cx+w/2-r}Q${cx+w/2},${y(x.v)} ${cx+w/2},${y(x.v)+r}V${B}Z"/>`;
+  xs.forEach((x,k)=>{ const cx = L+bw*k+bw/2, h=B-y(x.v), r=Math.min(5,w/2,h);
+    s+=`<path fill="url(#gv)" d="M${cx-w/2},${B}V${y(x.v)+r}Q${cx-w/2},${y(x.v)} ${cx-w/2+r},${y(x.v)}H${cx+w/2-r}Q${cx+w/2},${y(x.v)} ${cx+w/2},${y(x.v)+r}V${B}Z"/>`;
     if(k%cada===0) s+=`<text x="${cx}" y="${H-6}" text-anchor="middle">${dt(x.d).slice(0,5)}</text>`;
     s+=`<rect data-k="${k}" x="${L+bw*k}" y="0" width="${bw}" height="${B}" fill="transparent"/>`; });
   el.innerHTML = s + `</svg><div class="tip" hidden></div>`;
@@ -203,25 +223,17 @@ function grafico(b30, dia){
   el.querySelectorAll("rect").forEach(rc=>{
     rc.addEventListener("pointermove",ev=>{ const x=xs[+rc.dataset.k], b=el.getBoundingClientRect();
       tip.hidden=false; tip.textContent=`${dt(x.d)} · ${brl(x.v)} · ${x.n} nota${x.n>1?"s":""}`;
-      tip.style.left=Math.min(Math.max(0,ev.clientX-b.left-tip.offsetWidth/2),b.width-tip.offsetWidth)+"px"; tip.style.top=Math.max(0,y(x.v)-34)+"px"; });
+      tip.style.left=Math.min(Math.max(0,ev.clientX-b.left-tip.offsetWidth/2),b.width-tip.offsetWidth)+"px"; tip.style.top=Math.max(0,y(x.v)-36)+"px"; });
     rc.addEventListener("pointerleave",()=>tip.hidden=true); });
 }
 
-$("busca").addEventListener("input",historico);
-$("fres").addEventListener("change",historico);
-$("entrar").addEventListener("click",()=>msalApp.loginRedirect({scopes:CFG.scopes, prompt:"select_account"}));
+/* ---------- Início ---------- */
 $("f-senha").addEventListener("submit", async e=>{ e.preventDefault(); $("erro-senha").hidden = true;
   if(!(await carregarSenha($("senha").value))) $("erro-senha").hidden = false; });
-const sair = e=>{ e&&e.preventDefault(); if(localStorage.getItem("painelSenha")){ localStorage.removeItem("painelSenha"); D=null; tela("t-login"); return; } msalApp.logoutRedirect({postLogoutRedirectUri:location.origin+location.pathname.replace(/index\.html$/,"")}); };
-$("sair").addEventListener("click",sair); $("sair2").addEventListener("click",sair);
+$("sair").addEventListener("click",()=>{ localStorage.removeItem("painelSenha"); D=null; $("senha").value=""; tela("t-login"); });
 let largura = innerWidth; addEventListener("resize",()=>{ if(D && Math.abs(innerWidth-largura)>40){ largura=innerWidth; desenhar(); } });
-setInterval(()=>{ if(D && document.visibilityState==="visible") carregar().catch(()=>{}); }, 10*60*1000);
-
-msalApp.initialize().then(()=>msalApp.handleRedirectPromise()).then(r=>{ if(r&&r.account) msalApp.setActiveAccount(r.account); return carregar(); })
-  .catch(e=>{ const m=String(e&&e.message||e);
-    if(/AADSTS65001|consent|admin/i.test(m)) { tela("t-login"); $("erro-senha").hidden=false; $("erro-senha").textContent="O login Microsoft ainda aguarda aprovação da TI. Use a senha do painel."; }
-    else if(/AADSTS50020|AADSTS50034|tenant/i.test(m)) mensagem("Sem acesso","Este painel é só para contas da Gooxxy.");
-    else mensagem("Não foi possível entrar", m.slice(0,200)); });
+setInterval(()=>{ const s=localStorage.getItem("painelSenha"); if(D && s && document.visibilityState==="visible") carregarSenha(s).catch(()=>{}); }, 10*60*1000);
+(async()=>{ const s = localStorage.getItem("painelSenha"); if(!(s && await carregarSenha(s))) tela("t-login"); })();
 </script>
 </body>
 </html>
