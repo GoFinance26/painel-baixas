@@ -150,13 +150,15 @@ const cDataH = (k,t) => ({k,t,h:r=>dth(r[k]),filtro:r=>dth(r[k])});
 const cMoeda = (k,t) => ({k,t,num:true,h:r=>brl(r[k]),filtro:r=>brl(r[k])+" "+(r[k]??"")});
 const cRec = {k:"recolocacao",t:"Recolocação",h:r=>rec(r.recolocacao)};
 const cSit = {k:"situacao",t:"Situação",sel:true,h:r=>tag(r.situacao)};
+const cObs = {k:"observacao",t:"Observação",h:r=>r.observacao?`<span style="color:#f0b429">⚠️ ${esc(r.observacao)}</span>`:""};
 
 let TA, TH, TE;
 function montarTabelas(){
   TA = Tabela($("analise"), [cData("recebido_em","Recebido no SAP"),{k:"nf",t:"NF"},{k:"cliente",t:"Cliente"},cRec,
-    cMoeda("valor","Recebido (SAP)"),cMoeda("total_notas","Total das notas"),cSit,{k:"motivo",t:"Motivo"}], {k:"recebido_em",dir:1});
+    cMoeda("valor","Recebido (SAP)"),cMoeda("total_notas","Valor na Recoloca"),cSit,{k:"motivo",t:"Motivo"}], {k:"recebido_em",dir:1});
   TH = Tabela($("historico"), [cDataH("verificado_em","Última verificação"),cData("recebido_em","Recebido no SAP"),{k:"nf",t:"NF"},
-    {k:"cliente",t:"Cliente"},cRec,cMoeda("valor","Valor"),cSit,{k:"motivo",t:"O que aconteceu"}], {k:"verificado_em",dir:-1});
+    {k:"cliente",t:"Cliente"},cRec,cMoeda("valor","Recebido (SAP)"),cMoeda("total_notas","Lançado na Recoloca"),cSit,cObs,
+    {k:"motivo",t:"O que aconteceu"}], {k:"verificado_em",dir:-1});
   TE = Tabela($("execucoes"), [cDataH("inicio","Início"),{k:"quem",t:"Quem acionou",sel:true},{k:"modo",t:"Modo",sel:true},{k:"situacao",t:"Situação",sel:true},
     {k:"conferidas",t:"Conferidas",num:true},{k:"baixadas",t:"Baixadas",num:true},{k:"analise",t:"Análise",num:true},{k:"erros",t:"Erros",num:true},
     {k:"observacao",t:"Observação"}], {k:"inicio",dir:-1});
